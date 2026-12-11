@@ -1,0 +1,54 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "projects": {
+    "storefront": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "surfaces/storefront/src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "surfaces/storefront/src/main.ts",
+            "tsConfig": "surfaces/storefront/tsconfig.json",
+            "outputPath": {
+              "base": "dist/.ng/storefront",
+              "browser": ""
+            },
+            "outputHashing": "none",
+            "polyfills": [],
+            "index": false,
+            "optimization": true,
+            "sourceMap": false,
+            "extractLicenses": false
+          }
+        }
+      }
+    },
+    "storeadmin": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "surfaces/storeadmin/src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "surfaces/storeadmin/src/main.ts",
+            "tsConfig": "surfaces/storeadmin/tsconfig.json",
+            "outputPath": {
+              "base": "dist/.ng/storeadmin",
+              "browser": ""
+            },
+            "outputHashing": "none",
+            "polyfills": [],
+            "index": false,
+            "optimization": true,
+            "sourceMap": false,
+            "extractLicenses": false
+          }
+        }
+      }
+    }
+  }
+}

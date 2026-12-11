@@ -1,0 +1,3512 @@
+// Every style of the admin element. It lives in the element's shadow root only, so nothing leaks either way.
+// The menu and the top bar belong to Store Admin: this is only the content between them.
+:host {
+  --bg: #f5f7fb;
+  --ink: #192638;
+  --muted: #5b6b81;
+  --line: #e0e6ee;
+  --field: #8a99ad;
+  --primary: #5b4ef5;
+  --primary-dark: #4338ca;
+  --primary-soft: #eeedfe;
+  --danger: #b42318;
+  // The plugin's header above every page, the editor's too: the editor's full-height parts leave room for it.
+  --app-head: 64px;
+
+  display: block;
+  color: var(--ink);
+  background: var(--bg);
+  font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+*,
+*::before {
+  box-sizing: border-box;
+}
+.admin {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px 36px 48px;
+}
+h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+p {
+  margin: 0 0 8px;
+}
+.muted,
+.page-head p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.row,
+.page-head,
+.card-head,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.page-head,
+.card-head {
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+// A heading beside buttons (cards, dialogs) is centred with them: no margin of its own.
+.card-head h2,
+.page-head > :is(h1, h2) {
+  margin: 0;
+}
+.actions {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.card,
+.panel {
+  padding: 20px;
+  margin-bottom: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgb(24 43 64 / 6%);
+}
+.two-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+
+  .card {
+    display: flex;
+    margin: 0;
+    flex-direction: column;
+  }
+  strong {
+    margin: 4px 0;
+    font-size: 29px;
+  }
+}
+.notice {
+  padding: 12px;
+  margin: 12px 0;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  border-radius: 8px;
+}
+.problem {
+  padding: 10px 12px;
+  margin: 0 0 16px;
+  color: var(--danger);
+  background: #fff1f0;
+  border: 1px solid #ffd5d1;
+  border-radius: 7px;
+}
+.pill {
+  display: inline-block;
+  padding: 2px 9px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 500;
+  background: #edf1f6;
+  border-radius: 20px;
+
+  &.live {
+    color: #14633f;
+    background: #e3f6ed;
+  }
+  &.scheduled {
+    color: #23509f;
+    background: #e8efff;
+  }
+  &.ended {
+    color: #8a3b12;
+    background: #fdf0e3;
+  }
+}
+.summary {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 16px;
+  margin: 12px 0 0;
+
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+button,
+a.button,
+a.primary {
+  min-height: 38px;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 600;
+  color: #26364c;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover:not(:disabled) {
+    border-color: var(--primary);
+  }
+}
+// An icon is a box of its own size, centred with the words beside it, not a glyph sitting on their baseline.
+sp-icon {
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+}
+sp-icon svg {
+  display: block;
+}
+// A button or link with an icon: icon and words in one row, centred on one line. Where the words go across a wide
+// button is up to the button's own rule.
+button:has(> sp-icon),
+a:has(> sp-icon) {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button.primary,
+a.primary {
+  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+button.danger {
+  color: #fff;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+button.danger-outline {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+button.danger-text {
+  color: var(--danger);
+}
+a.link,
+button.link {
+  min-height: 28px;
+  padding: 2px 4px;
+  color: var(--primary);
+  background: none;
+  border: 0;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+button.link.danger-text {
+  color: var(--danger);
+}
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+label.check,
+label.chip {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-weight: 500;
+}
+input[type='checkbox'],
+input[type='radio'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+input:not([type='checkbox'], [type='radio'], [type='color']),
+select,
+textarea {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 11px;
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--field);
+  border-radius: 7px;
+}
+.row > input,
+.row > select {
+  width: auto;
+  margin: 0;
+}
+.row > input[type='search'] {
+  width: 210px;
+}
+// In a narrow panel a long label wraps beside its box, not under it.
+.editor-panel label.check {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+
+  input {
+    flex: none;
+    margin-top: 2px;
+  }
+}
+input[type='color'] {
+  width: 65px;
+  height: 35px;
+  padding: 2px;
+  background: #fff;
+  border: 1px solid var(--field);
+  border-radius: 6px;
+}
+fieldset {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+label.chip {
+  padding: 5px 11px;
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  cursor: pointer;
+
+  &:has(input:checked) {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+  }
+  &:has(input:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+.sub-options {
+  padding: 12px 12px 1px;
+  margin-bottom: 12px;
+  background: var(--bg);
+  border-radius: 8px;
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+
+  button[aria-pressed='true'] {
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    border-color: #c4bffa;
+  }
+}
+.switch {
+  position: relative;
+  width: 44px;
+  min-height: 24px;
+  height: 24px;
+  padding: 0;
+  background: #6b7280;
+  border: 0;
+  border-radius: 12px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    transition: left 0.15s;
+  }
+  &[aria-checked='true'] {
+    background: #067647;
+  }
+  &[aria-checked='true']::before {
+    left: 23px;
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+// A checklist setting (options ticked at first): one option per line.
+fieldset.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+// The template name and its type side by side: the box and the type buttons share their bottom edge and height.
+.template-head {
+  align-items: flex-end;
+
+  label,
+  .segmented {
+    margin: 0;
+  }
+  .segmented button {
+    padding-block: 8px;
+  }
+}
+.site-switch {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+
+  p {
+    margin: 2px 0 0;
+  }
+  .switch {
+    flex-shrink: 0;
+  }
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #edf0f4;
+  white-space: nowrap;
+}
+th {
+  font-size: 12px;
+  color: var(--muted);
+  background: #f8fafc;
+}
+a.icon,
+button.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  color: #374151;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+
+  &:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+  &.danger-text {
+    color: var(--danger);
+  }
+  &.danger-text:hover {
+    background: #fef3f2;
+  }
+}
+// A checkbox or switch alone in a cell is centred on the row's text instead of sitting on its baseline.
+:is(td, th) > :is(input[type='checkbox'], .switch):only-child {
+  display: block;
+}
+.empty {
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.template-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.templates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+.template-card {
+  padding: 12px;
+  margin: 0;
+  text-align: center;
+
+  &:hover {
+    border-color: var(--primary);
+  }
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.thumb {
+  height: 180px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  background: #e7ebf1;
+  border-radius: 7px;
+  pointer-events: none;
+
+  sp-form-preview {
+    display: block;
+    width: 200%;
+    transform: scale(0.5);
+    transform-origin: top left;
+  }
+  // A thumbnail is cut off at its own height: its stage never scrolls. A scrollbar would narrow the preview, the
+  // preview would shrink to fit and the scrollbar go again, over and over (the thumbnail flickered).
+  .stage {
+    max-height: none;
+    min-height: 0;
+    overflow: hidden;
+    scrollbar-gutter: auto;
+  }
+}
+
+.builder {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+// Stays in view, with its tabs, while the settings beside it are scrolled.
+.builder > .canvas {
+  position: sticky;
+  top: calc(var(--app-head) + 12px);
+  z-index: 2;
+  min-width: 0;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.small {
+  font-size: 12px;
+}
+
+// ---- the editor panel ----
+.editor-panel {
+  padding: 16px;
+
+  details {
+    margin-bottom: 8px;
+  }
+}
+.panel-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  width: 100%;
+  padding: 4px;
+  margin-bottom: 16px;
+  background: #f2f4f7;
+  border-radius: 10px;
+
+  button {
+    min-height: 32px;
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+  }
+  button[aria-pressed='true'] {
+    color: var(--ink);
+    background: #fff;
+    border: 0;
+    box-shadow: 0 1px 2px rgb(16 24 40 / 10%);
+  }
+}
+.settings-head {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+
+  h2 {
+    margin: 0;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+  .rename {
+    flex: 1;
+    min-width: 0;
+  }
+}
+// A component's sections: expansion panels, several open at once; the title row looks like a button.
+.sections {
+  display: grid;
+  gap: 6px;
+}
+.editor-panel details.section,
+details.section {
+  margin: 0;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+
+  > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 38px;
+    padding: 8px 14px;
+    color: #26364c;
+    list-style: none;
+    border-radius: 6px;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &:hover {
+      color: var(--primary);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    sp-icon {
+      transition: transform 0.15s ease;
+    }
+  }
+  &[open] {
+    border-color: var(--line);
+
+    > summary {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6px 6px 0 0;
+
+      sp-icon {
+        transform: rotate(90deg);
+      }
+    }
+  }
+}
+.section-fields {
+  padding: 12px 12px 2px;
+
+  fieldset {
+    margin-bottom: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  details.section > summary sp-icon {
+    transition: none;
+  }
+}
+.toggle-row {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  margin: 4px 0 12px;
+  font-weight: 600;
+}
+.grid4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+
+  label {
+    margin: 0;
+    font-weight: 500;
+  }
+}
+fieldset.sides .slider {
+  margin-bottom: 6px;
+}
+// A color setting: its name, then the swatch and hex code.
+.color-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.slider {
+  input.num {
+    flex: none;
+    width: 72px;
+  }
+  .unit {
+    min-width: 18px;
+    color: var(--muted);
+  }
+}
+.segmented button {
+  min-height: 34px;
+  padding: 6px 10px;
+}
+.device-choice button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+// Two choices joined in one control: the chosen one filled.
+.name-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 8px;
+
+  button {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-weight: 500;
+    color: var(--muted);
+    border-radius: 0;
+
+    &:first-child {
+      border-radius: 6px 0 0 6px;
+    }
+    &:last-child {
+      margin-left: -1px;
+      border-radius: 0 6px 6px 0;
+    }
+    &[aria-pressed='true'] {
+      position: relative;
+      color: #fff;
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+  }
+}
+
+// "Add component": a grid of tiles in two groups.
+.tile-group {
+  margin: 16px 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  // From the top: the icons of a row line up even when one name takes two lines.
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 84px;
+  padding: 16px 4px 10px;
+  line-height: 1.3;
+  color: #4b5563;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-align: center;
+  cursor: grab;
+
+  &:hover:not(:disabled) {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+}
+
+// The components of the page, in order.
+// The components of the page, in order, drawn as a tree: what is in two columns, and a form's fields and buttons,
+// sit one level in, with a line in front.
+// The components of the open page, as a layers list: flat rows, the type's icon, actions on hover.
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 6px;
+
+  h2 {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .count {
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+.component-list {
+  margin: 0 -16px 8px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    --indent: calc(var(--depth, 0) * 18px);
+    position: relative;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 8px 0 calc(12px + var(--indent));
+    color: var(--ink);
+    transition: background 0.12s;
+
+    &:hover {
+      background: #f2f4f7;
+    }
+    &:focus-within {
+      background: #f2f4f7;
+    }
+    // A line down the side for what is inside a group.
+    &.nested::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(var(--indent) + 3px);
+      border-left: 1px solid #e4e7ec;
+    }
+    &.recent {
+      background: var(--primary-soft);
+
+      .block-name,
+      .kind {
+        color: var(--primary);
+      }
+      &::before {
+        content: '';
+        position: absolute;
+        top: 6px;
+        bottom: 6px;
+        left: 0;
+        width: 3px;
+        background: var(--primary);
+      }
+    }
+  }
+  li.dragging {
+    opacity: 0.4;
+  }
+  li.over-before,
+  li.over-after {
+    box-shadow: inset 0 2px 0 var(--primary);
+  }
+  li.over-after {
+    box-shadow: inset 0 -2px 0 var(--primary);
+  }
+  .grip {
+    display: grid;
+    place-items: center;
+    width: 12px;
+    margin-left: -4px;
+    color: #98a2b3;
+    cursor: grab;
+    opacity: 0;
+  }
+  li:hover .grip {
+    opacity: 1;
+  }
+  .kind {
+    display: grid;
+    place-items: center;
+    color: #667085;
+  }
+  .block-name {
+    flex: 1;
+    min-width: 0;
+    min-height: 34px;
+    padding: 4px 2px;
+    overflow: hidden;
+    color: inherit;
+    font-weight: 500;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: none;
+    border: 0;
+  }
+  .row-actions {
+    display: flex;
+    gap: 2px;
+    opacity: 0;
+
+    button.icon {
+      width: 28px;
+      height: 28px;
+      min-height: 28px;
+      padding: 0;
+      color: #667085;
+      background: transparent;
+      border: 0;
+      border-radius: 6px;
+
+      &:hover:not(:disabled) {
+        color: var(--ink);
+        background: #e4e7ec;
+      }
+    }
+  }
+  li:hover .row-actions,
+  li:focus-within .row-actions {
+    opacity: 1;
+  }
+  // "Form", "Left side", "Right side": headings of a group, not components.
+  li.group-row {
+    min-height: 32px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+  .group-toggle {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 30px;
+    padding: 0 6px 0 0;
+    color: inherit;
+    font: inherit;
+    background: none;
+    border: 0;
+
+    sp-icon {
+      transition: transform 0.15s;
+    }
+    &[aria-expanded='false'] sp-icon {
+      transform: rotate(-90deg);
+    }
+  }
+  .group-label {
+    padding-left: 2px;
+  }
+}
+.add-component {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 8px;
+}
+
+// ---- the canvas ----
+// The page tabs above the popup: step pages numbered, the thank-you (or winning) and losing pages with an icon, an
+// underline in the brand color on the open one, and "Add step" at the right end.
+.page-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  background: #fff;
+  border-block: 1px solid var(--line);
+
+  .tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    align-self: stretch;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+
+    &:hover {
+      color: var(--ink);
+    }
+    &.active {
+      color: var(--ink);
+      border-bottom-color: var(--primary);
+    }
+    &.over {
+      outline: 2px dashed var(--primary);
+      outline-offset: -4px;
+    }
+    &[draggable='true'] .tab-name {
+      cursor: grab;
+    }
+  }
+  .tab > button,
+  .tab > button[aria-pressed='true'] {
+    min-height: 46px;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+  .tab-name {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 0;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .tab-num {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    color: #475467;
+    font-size: 11px;
+    font-weight: 600;
+    background: #f2f4f7;
+    border-radius: 50%;
+  }
+  .active .tab-num {
+    color: #fff;
+    background: var(--primary);
+  }
+  .tab-name sp-icon {
+    color: #667085;
+  }
+  .active .tab-name sp-icon {
+    color: var(--primary);
+  }
+  // The more menu shows on the open tab, on hover and to the keyboard.
+  .tab-more {
+    width: 24px;
+    margin-left: 2px;
+    padding: 0;
+    opacity: 0;
+  }
+  .tab.active .tab-more,
+  .tab:hover .tab-more,
+  .tab-more:focus-visible,
+  .tab-more[aria-expanded='true'] {
+    opacity: 1;
+  }
+  .add-step {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    margin-left: auto;
+    min-height: 32px;
+    padding: 0 8px;
+    color: var(--primary);
+    font-weight: 600;
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+
+    &:hover:not(:disabled) {
+      background: var(--primary-soft);
+    }
+    &:disabled {
+      color: #98a2b3;
+    }
+  }
+}
+.tab-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 20;
+  display: grid;
+  min-width: 160px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.14);
+
+  button {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 34px;
+    padding: 6px 10px;
+    font-weight: 500;
+    text-align: left;
+    border: 0;
+  }
+}
+dialog.name-dialog {
+  width: 380px;
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+  }
+  label {
+    display: grid;
+    gap: 6px;
+  }
+  .actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 18px;
+  }
+}
+// Above the page tabs: the device switch in the middle, undo and redo beside it.
+.canvas-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  background: #fff;
+
+  .canvas-tools {
+    display: flex;
+    gap: 2px;
+  }
+}
+// The device switch (editor and full preview): two icons in a grey pill, the chosen one on white.
+:is(.canvas-bar, .preview-bar) {
+  .device {
+    display: inline-flex;
+    padding: 3px;
+    gap: 2px;
+    background: #f2f4f7;
+    border-radius: 10px;
+  }
+  .device button {
+    width: 40px;
+    height: 32px;
+    min-height: 32px;
+    color: var(--muted);
+    border-radius: 8px;
+  }
+  .device button[aria-pressed='true'] {
+    color: var(--ink);
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(16 24 40 / 10%);
+  }
+}
+.preview-bar {
+  justify-content: space-between;
+
+  .device {
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    margin: 0 0 12px;
+  }
+}
+.preview-hint {
+  margin: -4px 0 8px;
+}
+// The popup was closed in the preview: what would happen, and a way to show it again.
+.preview-ended {
+  margin: auto;
+  max-width: 360px;
+  padding: 24px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  p {
+    margin: 0 0 16px;
+  }
+}
+.stage {
+  display: flex;
+  justify-content: center;
+  max-height: calc(100vh - 110px);
+  padding: 30px 15px;
+  overflow: auto;
+  // The room for a scrollbar is kept whether or not one shows. Otherwise a scrollbar narrows the stage, the preview
+  // shrinks to the new width, the scrollbar goes, the preview grows again, and so on: the preview flickers.
+  scrollbar-gutter: stable both-edges;
+  background: #e7ebf1;
+  border-radius: 10px;
+
+  // Centers a short popup without cutting off the top of a tall one.
+  zb-sales-popup-view {
+    margin: auto;
+  }
+  // A framed preview: the stage has a set height, and the phone or browser window fills it.
+  &:has(.screen.phone, .screen.desktop) {
+    height: calc(100vh - 190px);
+    min-height: 480px;
+    padding-block: 20px;
+  }
+  dialog &:has(.screen.phone, .screen.desktop) {
+    height: min(70vh, 720px);
+  }
+  // Thumbnails: only a way through to the popup.
+  .screen,
+  .screen-page {
+    display: contents;
+  }
+  // The popup on a screen, over a dimmed store page, as a shopper would see it: a phone on Mobile, a browser
+  // window on Desktop. The page scrolls inside the frame, as it would on the device.
+  .screen.phone,
+  .screen.desktop {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    box-sizing: border-box;
+    height: 100%;
+    margin: auto;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 12px 32px rgb(16 24 40 / 14%);
+
+    .screen-page {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      overflow: auto;
+      background: rgb(15 23 42 / 45%);
+      scrollbar-width: thin;
+    }
+    zb-sales-popup-view {
+      margin: auto;
+    }
+    // The popup was closed: the frame goes, and the message about it has the stage to itself.
+    &[hidden] {
+      display: none;
+    }
+  }
+  .screen.phone {
+    width: 395px;
+    max-height: 820px;
+    padding-top: 34px;
+    border: 10px solid #1d2939;
+    border-radius: 44px;
+
+    // The notch.
+    &::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      width: 96px;
+      height: 22px;
+      background: #1d2939;
+      border-radius: 999px;
+      transform: translateX(-50%);
+    }
+    .screen-page {
+      padding: 12px 0;
+    }
+    &.flyout zb-sales-popup-view {
+      margin: auto auto 0;
+    }
+    &.flyout.top zb-sales-popup-view {
+      margin: 0 auto auto;
+    }
+  }
+  .screen.desktop {
+    width: 100%;
+    max-width: 1280px;
+    border: 1px solid #d0d5dd;
+    border-radius: 10px;
+
+    .screen-page {
+      padding: 24px;
+    }
+    &.flyout zb-sales-popup-view {
+      margin: auto 0 0 auto;
+    }
+    &.flyout.left zb-sales-popup-view {
+      margin: auto auto 0 0;
+    }
+    &.flyout.top zb-sales-popup-view {
+      margin: 0 0 auto auto;
+    }
+    &.flyout.top.left zb-sales-popup-view {
+      margin: 0 auto auto 0;
+    }
+  }
+  .browser-bar {
+    display: flex;
+    flex: none;
+    gap: 12px;
+    align-items: center;
+    height: 36px;
+    padding: 0 12px;
+    background: #f2f4f7;
+    border-bottom: 1px solid #e4e7ec;
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+    i {
+      width: 10px;
+      height: 10px;
+      background: #d0d5dd;
+      border-radius: 50%;
+    }
+    .address {
+      flex: 1;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 3px 12px;
+      color: #667085;
+      font-size: 12px;
+      text-align: center;
+      background: #fff;
+      border-radius: 999px;
+    }
+  }
+}
+.blocks {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  li.active .block-name {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  button {
+    padding: 4px 8px;
+  }
+  .block-name {
+    flex: 1;
+    text-align: left;
+  }
+  li.fields {
+    display: block;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+  }
+}
+summary {
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.image-field {
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 1px dashed var(--field);
+  border-radius: 7px;
+
+  &.over {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  > img {
+    display: block;
+    max-width: 100%;
+    max-height: 120px;
+    margin: 6px 0;
+    border-radius: 4px;
+  }
+  .muted {
+    margin: 6px 0;
+  }
+}
+// Two buttons a line, all the same width: none is left alone on a line of its own.
+.image-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+
+  button {
+    padding-inline: 8px;
+  }
+}
+.field-label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+small.hint {
+  font-weight: 400;
+  color: var(--muted, #6b7280);
+}
+/* Under the buttons of a choice, not beside them. */
+fieldset > .segmented + small.hint {
+  display: block;
+}
+
+// Four corner inputs, placed like the corners they change.
+fieldset.corners {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 5px;
+    padding: 0;
+    font-weight: 600;
+  }
+  label {
+    margin: 0;
+    font-weight: 500;
+  }
+}
+.slider {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+
+  input[type='range'] {
+    flex: 1;
+    min-height: 28px;
+    padding: 0;
+    accent-color: var(--primary);
+    border: 0;
+  }
+  output {
+    min-width: 48px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+.library {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+
+  figure {
+    margin: 0;
+  }
+  figure > button {
+    width: 100%;
+    padding: 4px;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: 100px;
+    object-fit: contain;
+  }
+  figcaption {
+    display: flex;
+    gap: 4px;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+  }
+  figcaption span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10;
+}
+.toast {
+  max-width: 420px;
+  margin: 0;
+  padding: 14px 22px;
+  color: #fff;
+  background: #20364f;
+  border-radius: 8px;
+}
+.toast.error {
+  background: var(--danger);
+}
+dialog {
+  max-width: 420px;
+  padding: 20px;
+  color: inherit;
+  border: 0;
+  border-radius: 12px;
+}
+dialog.wide {
+  width: 760px;
+  max-width: calc(100vw - 32px);
+
+  .stage {
+    max-height: 60vh;
+  }
+}
+.error-text {
+  color: var(--danger);
+}
+// ---- the wheel of fortune ----
+.colors-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+
+  legend {
+    margin-bottom: 6px;
+  }
+  sp-color-input,
+  .color-input {
+    display: block;
+    min-width: 0;
+  }
+}
+// A checkerboard under a color, so see-through colors look see-through (also used by sp-color-input below).
+$checker: conic-gradient(#e5e7eb 25%, #fff 0 50%, #e5e7eb 0 75%, #fff 0) 0 0 / 10px 10px;
+// ---- a background: Solid / Gradient / Transparent / Image tiles, then what the chosen one needs ----
+fieldset.paint {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+.paint-tiles {
+  display: grid;
+  // Wide enough for "Transparent" over its tile: four to a row in the settings column.
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 8px;
+}
+.paint-tile {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+.tile-look {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 38px;
+  overflow: hidden;
+  color: var(--muted);
+  background: #fff;
+  border: 1px solid var(--field);
+  border-radius: 6px;
+
+  &.solid {
+    background: $checker;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+      background: var(--chip);
+    }
+  }
+  &.gradient {
+    background: linear-gradient(90deg, #f3f4f6, #9ca3af);
+  }
+  &.transparent {
+    background: $checker;
+  }
+  .paint-tile[aria-pressed='true'] & {
+    border: 2px solid var(--ink, #111827);
+  }
+}
+.paint-colors {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 10px;
+  align-items: center;
+}
+// A question's options: one box each, with its remove button, and "Add option" below.
+fieldset.option-list {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    padding: 0;
+  }
+  ol {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+  }
+  input[aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+  .add-option {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    justify-self: start;
+  }
+}
+.slices-field {
+  display: grid;
+  gap: 8px;
+
+  .slice-list {
+    display: grid;
+    gap: 4px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    font-size: 13px;
+    background: var(--bg);
+    border-radius: 6px;
+  }
+  .slice-text {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  li .muted {
+    flex: none;
+  }
+}
+dialog.wheel-config {
+  .slice-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th {
+      padding: 6px;
+      font-size: 13px;
+      text-align: left;
+    }
+    td {
+      padding: 4px 6px;
+    }
+    td:first-child {
+      width: 40px;
+      color: var(--muted);
+    }
+    input {
+      width: 100%;
+      min-width: 0;
+    }
+    input[type='number'] {
+      width: 84px;
+    }
+    input.max-wins {
+      width: 100px;
+    }
+    td.won {
+      white-space: nowrap;
+    }
+    input[aria-invalid='true'] {
+      border-color: var(--danger);
+    }
+  }
+  .dialog-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 12px;
+
+    .link {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      margin-right: auto;
+    }
+  }
+  .total {
+    font-weight: 600;
+  }
+  .error-text {
+    color: var(--danger);
+  }
+}
+
+// ---- the image editor ----
+dialog.image-editor {
+  width: 980px;
+
+  .editor-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 8px;
+
+    button[aria-pressed='true'] {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    > button:not(.icon) {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+    &.minor {
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    // As tall as the icon buttons on either side.
+    .zoom {
+      min-width: 64px;
+      min-height: 36px;
+      padding-block: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .sep {
+      width: 1px;
+      height: 24px;
+      margin: 0 4px;
+      background: var(--line);
+    }
+  }
+  .tool-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    min-height: 40px;
+    margin-bottom: 8px;
+
+    .chips {
+      gap: 4px;
+    }
+    .chips button {
+      min-height: 32px;
+      padding: 4px 10px;
+    }
+    .chips button[aria-pressed='true'] {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    label.inline {
+      display: inline-flex;
+      flex-direction: row;
+      gap: 6px;
+      align-items: center;
+      margin: 0;
+    }
+    // The same height as the ratio buttons beside them.
+    input[type='number'] {
+      width: 84px;
+      min-height: 32px;
+      padding: 4px 8px;
+    }
+    input[type='range'] {
+      flex: 1 1 200px;
+      max-width: 360px;
+    }
+  }
+  .editor-body {
+    display: flex;
+    gap: 12px;
+  }
+  .stage {
+    flex: 1;
+    display: flex;
+    height: min(56vh, 520px);
+    max-height: none;
+    padding: 16px;
+    overflow: auto;
+    // A checkerboard, so transparent parts show.
+    background: repeating-conic-gradient(#e5e7eb 0 25%, #f8fafc 0 50%) 0 0 / 16px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    touch-action: none;
+
+    &.hand {
+      cursor: grab;
+    }
+    &.panning {
+      cursor: grabbing;
+    }
+  }
+  .paper {
+    position: relative;
+    flex: none;
+    margin: auto;
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+  .stage.hand .crop {
+    pointer-events: none;
+  }
+  .crop {
+    position: absolute;
+    box-shadow: 0 0 0 9999px rgb(15 23 42 / 55%);
+    outline: 2px solid #fff;
+    cursor: move;
+    // Thirds, to place what matters.
+    background:
+      linear-gradient(to right, transparent calc(33.33% - 0.5px), rgb(255 255 255 / 50%) 0 calc(33.33% + 0.5px), transparent 0 calc(66.66% - 0.5px), rgb(255 255 255 / 50%) 0 calc(66.66% + 0.5px), transparent 0),
+      linear-gradient(to bottom, transparent calc(33.33% - 0.5px), rgb(255 255 255 / 50%) 0 calc(33.33% + 0.5px), transparent 0 calc(66.66% - 0.5px), rgb(255 255 255 / 50%) 0 calc(66.66% + 0.5px), transparent 0);
+
+    &:focus-visible {
+      outline: 3px solid var(--primary);
+    }
+  }
+  .handle {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    background: #fff;
+    border: 1px solid #334155;
+    border-radius: 3px;
+
+    &.nw { left: 0; top: 0; cursor: nwse-resize; }
+    &.n { left: 50%; top: 0; cursor: ns-resize; }
+    &.ne { left: 100%; top: 0; cursor: nesw-resize; }
+    &.e { left: 100%; top: 50%; cursor: ew-resize; }
+    &.se { left: 100%; top: 100%; cursor: nwse-resize; }
+    &.s { left: 50%; top: 100%; cursor: ns-resize; }
+    &.sw { left: 0; top: 100%; cursor: nesw-resize; }
+    &.w { left: 0; top: 50%; cursor: ew-resize; }
+  }
+  .history {
+    flex: 0 0 180px;
+    max-height: min(56vh, 520px);
+    padding: 0;
+    margin: 0;
+    overflow: auto;
+    list-style: none;
+
+    button {
+      width: 100%;
+      min-height: 32px;
+      padding: 4px 10px;
+      text-align: left;
+      border-color: transparent;
+    }
+    button[aria-current] {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    button.undone {
+      color: var(--muted);
+    }
+  }
+  .dialog-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 12px;
+
+    > span {
+      flex: 1 1 240px;
+    }
+  }
+  .error-text {
+    color: var(--danger);
+  }
+}
+@media (max-width: 700px) {
+  dialog.image-editor .editor-body {
+    flex-direction: column;
+  }
+  dialog.image-editor .history {
+    flex-basis: auto;
+    max-height: 160px;
+  }
+}
+dialog::backdrop {
+  background: rgb(17 24 39 / 50%);
+}
+
+// The form types stay in view, under the plugin's and the editor's headers, while the templates are scrolled.
+.template-layout > .template-filters {
+  position: sticky;
+  top: calc(var(--app-head) + var(--editor-head, 0px) + 16px);
+  max-height: calc(100vh - var(--app-head) - var(--editor-head, 0px) - 32px);
+  overflow-y: auto;
+}
+@media (max-width: 850px) {
+  .template-layout > .template-filters {
+    position: static;
+    max-height: none;
+  }
+}
+.template-filters a.button {
+  display: block;
+  margin-top: 16px;
+  text-align: center;
+}
+// One line per type, its count at the right edge.
+// The form types: a list to pick from, the chosen row highlighted; no radio dots.
+.type-list {
+  display: grid;
+  gap: 2px;
+}
+button.type-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 10px;
+  font-weight: 400;
+  text-align: left;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+
+  &:hover:not([aria-pressed='true']) {
+    background: #f3f4f6;
+  }
+  .count {
+    margin-left: auto;
+    padding: 0 8px;
+    color: var(--muted);
+    font-size: 12px;
+    background: #f1f2f4;
+    border-radius: 999px;
+  }
+  &[aria-pressed='true'] {
+    color: var(--primary-dark);
+    font-weight: 600;
+    background: var(--primary-soft);
+
+    .count {
+      color: var(--primary-dark);
+      background: #fff;
+    }
+  }
+}
+// The Layout setting: three pictures to pick from.
+.layout-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+button.layout-tile {
+  display: grid;
+  gap: 6px;
+  justify-items: stretch;
+  min-height: 0;
+  padding: 8px 6px 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  border-radius: 8px;
+
+  &[aria-pressed='true'] {
+    color: var(--primary-dark);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+  }
+}
+.layout-pic {
+  display: flex;
+  gap: 3px;
+  height: 44px;
+  padding: 5px;
+  background: #f3f4f6;
+  border-radius: 4px;
+
+  b,
+  i {
+    flex: 1;
+    border-radius: 2px;
+  }
+  b {
+    background: #afa9ec;
+  }
+  i {
+    background: #d1d5db;
+  }
+  &.stacked {
+    flex-direction: column;
+  }
+  &.media-right {
+    flex-direction: row-reverse;
+  }
+}
+
+@media (max-width: 850px) {
+  .admin {
+    padding: 16px 16px 48px;
+  }
+  .template-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+// Too narrow for two columns: the preview goes on top and stays there.
+@media (max-width: 640px) {
+  .builder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .builder > .canvas {
+    order: -1;
+    top: var(--app-head);
+    padding-top: 8px;
+    background: var(--bg);
+  }
+  .builder .stage {
+    max-height: 42vh;
+    padding: 12px;
+  }
+}
+
+// ---- the editor: one framed screen, as in the reference editors ----
+// A header (back, the form's name and status, Save and Next), the settings panel on the left and the popup on a grey
+// canvas on the right.
+// Every step of the wizard is in this frame: the editor's header, then the step on the grey canvas (the Design step
+// has its panel and canvas instead).
+.editor-shell .step-body {
+  min-height: calc(100vh - 58px - var(--app-head));
+  margin: 0;
+  padding: 24px;
+  background: #f2f4f7;
+
+  .card {
+    box-shadow: none;
+    border-color: #e4e7ec;
+  }
+}
+// Settings and Finish: their settings in the panel, in sections, and the popup large on the canvas.
+.editor-panel .panel-section {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+
+  &:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 15px;
+  }
+}
+.editor-shell {
+  .canvas-note {
+    display: grid;
+    place-items: center;
+    min-height: calc(100vh - 120px - var(--app-head));
+    padding: 24px;
+  }
+  // The full preview's page and device switches, as a bar above the canvas.
+  .canvas > sp-form-preview > .preview-bar {
+    margin: 0;
+    padding: 8px 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+  .canvas > sp-form-preview > .preview-hint {
+    margin: 0;
+    padding: 10px 16px 0;
+    text-align: center;
+  }
+  .canvas > sp-form-preview > .preview-hint + .stage {
+    height: calc(100vh - 225px - var(--app-head));
+  }
+}
+// The editor fills the content area edge to edge: no page padding, no card around it.
+.admin:has(.editor-shell) {
+  max-width: none;
+  padding: 0;
+}
+.editor-shell {
+  // The editor's header height (set from its real size by the wizard; one line until then).
+  --editor-head: 65px;
+  // Clip, not hidden: hidden would make it a scroll box, and nothing inside could stick to the window.
+  overflow: clip;
+  background: #fff;
+
+  > .problem {
+    margin: 12px 16px 0;
+  }
+  // The grey of the canvas fills the whole right side, however long the settings beside it are.
+  .builder {
+    grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+    // The panel and the canvas reach the bottom of the window (below the plugin's header and the editor's, about 58px).
+    min-height: calc(100vh - 58px - var(--app-head));
+    gap: 0;
+    align-items: stretch;
+    background: #f2f4f7;
+  }
+  .editor-panel {
+    margin: 0;
+    background: #fff;
+    padding: 16px;
+    border: 0;
+    border-right: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .builder > .canvas {
+    top: calc(var(--app-head) + var(--editor-head));
+    align-self: start;
+    background: #f2f4f7;
+  }
+  // The editor's canvas only: not the template thumbnails on the first step.
+  .builder .stage {
+    max-height: calc(100vh - 190px - var(--app-head));
+    min-height: 520px;
+    padding: 36px 24px;
+    background: transparent;
+    border-radius: 0;
+  }
+  .builder .stage:has(.screen.phone, .screen.desktop) {
+    height: calc(100vh - 190px - var(--app-head));
+  }
+  .add-component {
+    min-height: 40px;
+  }
+}
+.editor-head {
+  // Pinned under the plugin's header while the step scrolls.
+  position: sticky;
+  top: var(--app-head);
+  z-index: 20;
+  background: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+
+  h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .status {
+    padding: 2px 10px;
+    color: #475467;
+    font-size: 12px;
+    font-weight: 500;
+    background: #f2f4f7;
+    border-radius: 999px;
+
+    &.live {
+      color: #067647;
+      background: #ecfdf3;
+    }
+  }
+  .editor-step {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  // Back: an arrow in a box, like the other buttons.
+  button.back-box {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    color: #374151;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+
+    &:hover {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+  }
+  .editor-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+  }
+}
+
+// A component's words in its settings: the formatting bar on top of the text, the count under it.
+.rich-field {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.rich-label {
+  font-weight: 600;
+}
+.rich-box {
+  overflow: hidden;
+  border: 1px solid var(--field);
+  border-radius: 8px;
+
+  &:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgb(33 91 216 / 15%);
+  }
+  &.over {
+    border-color: var(--danger);
+  }
+}
+.rich-bar {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  background: #f9fafb;
+  border-bottom: 1px solid var(--line);
+
+  button.icon {
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+    border-radius: 6px;
+  }
+  button[aria-pressed='true'] {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+}
+.rich-link {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border-bottom: 1px solid var(--line);
+
+  input {
+    flex: 1;
+    min-width: 0;
+  }
+  button {
+    min-height: 34px;
+    padding: 4px 12px;
+  }
+}
+.rich-box > .hint {
+  display: block;
+  padding: 4px 8px;
+}
+.rich-editor {
+  min-height: 64px;
+  padding: 8px 10px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+.rich-count {
+  justify-self: end;
+  color: var(--muted);
+  font-size: 12px;
+
+  &.error {
+    color: var(--danger);
+  }
+}
+// A plain-text action under a setting.
+.link-button {
+  justify-self: start;
+  min-height: 28px;
+  padding: 0;
+  color: var(--primary);
+  font-weight: 600;
+  background: none;
+  border: 0;
+}
+small.hint.error {
+  color: var(--danger);
+}
+
+@media (max-width: 640px) {
+  .editor-shell .builder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .editor-shell .editor-panel {
+    border-right: 0;
+  }
+  .editor-head .editor-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+  // On a phone the header is two lines and the preview already stays in view: the header scrolls away, so the
+  // settings keep room under the preview.
+  .editor-shell .editor-head {
+    position: static;
+  }
+  .editor-shell .builder > .canvas {
+    top: var(--app-head);
+  }
+  .template-layout > .template-filters {
+    top: calc(var(--app-head) + 16px);
+  }
+  .editor-shell .stage {
+    min-height: 0;
+  }
+  // The pages stay in one row and scroll sideways; the + stays in view at the end.
+  .editor-shell .page-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-inline: 12px 0;
+
+    .tab {
+      flex: none;
+      white-space: nowrap;
+      margin-bottom: 0;
+    }
+    .add-step {
+      position: sticky;
+      right: 8px;
+      flex: none;
+      margin-right: 8px;
+      background: #fff;
+      // A white edge around it hides the tabs that scroll underneath.
+      box-shadow:
+        0 0 0 8px #fff,
+        -16px 0 8px #fff;
+    }
+  }
+}
+
+// ---- the plugin's header: logo, name, and the store's status, which opens the plugin-wide switch ----
+.app-head {
+  // Pinned: it stays at the top of the window while the page scrolls under it.
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  height: var(--app-head);
+  padding: 0 20px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #fff;
+  background: var(--primary);
+  border-radius: 9px;
+}
+.brand {
+  display: grid;
+  line-height: 1.25;
+
+  strong {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  span {
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+}
+.site-status {
+  position: relative;
+  margin-left: auto;
+}
+// A button with a chevron when it opens the switch; plain text (a span) when there is no switch to open.
+.status-pill {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 0;
+  padding: 4px 10px 4px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  background: #f3f4f6;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  &::before {
+    width: 7px;
+    height: 7px;
+    content: '';
+    background: currentColor;
+    border-radius: 50%;
+  }
+  &.live {
+    color: #067647;
+    background: #ecfdf3;
+    border-color: #abefc6;
+  }
+}
+span.status-pill {
+  padding-right: 12px;
+}
+.site-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  width: 340px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgb(16 24 40 / 14%);
+
+  .site-switch {
+    margin: 0;
+  }
+}
+
+// ---- the forms page: a welcome while there are no forms, then the numbers and the table ----
+.home {
+  display: block;
+  --faint: #9ca3af;
+
+  .card {
+    margin: 0;
+    border-color: #e5e7eb;
+    border-radius: 10px;
+    box-shadow: none;
+  }
+  .page-head {
+    align-items: flex-end;
+    margin-bottom: 24px;
+
+    h1 {
+      margin-bottom: 6px;
+    }
+    p {
+      margin: 0;
+      font-size: 13.5px;
+    }
+  }
+  :is(a.button, a.primary, button) {
+    font-weight: 500;
+    border-radius: 6px;
+  }
+  :is(a.button, a.primary) {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+  }
+  // The page's buttons and fields are all 38px tall, with one border color.
+  .page-head :is(a.button, a.primary, button) {
+    height: 38px;
+    min-height: 38px;
+    padding-block: 0;
+  }
+  select,
+  input[type='search'] {
+    height: 38px;
+    font-size: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+  }
+  .select-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    sp-icon {
+      position: absolute;
+      left: 12px;
+      pointer-events: none;
+    }
+    select {
+      padding-left: 36px;
+      font-weight: 500;
+    }
+  }
+  .custom-range {
+    margin: -8px 0 24px;
+  }
+  .empty {
+    color: var(--muted);
+  }
+}
+
+// First visit
+.welcome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 32px;
+  align-items: center;
+  padding: 32px;
+  margin-bottom: 28px !important;
+
+  h1 {
+    margin: 0 0 8px;
+  }
+  > div > p {
+    max-width: 520px;
+    margin: 0 0 20px;
+    color: var(--muted);
+  }
+}
+.first-steps {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 0 0 24px;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+  }
+  b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .num {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    color: var(--primary-dark);
+    font-size: 12.5px;
+    font-weight: 600;
+    background: var(--primary-soft);
+    border-radius: 50%;
+  }
+}
+.welcome-art {
+  overflow: hidden;
+  background: #e5e7eb;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  .bar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    height: 26px;
+    padding: 0 10px;
+    background: #f3f4f6;
+    border-bottom: 1px solid var(--line);
+  }
+  i {
+    width: 8px;
+    height: 8px;
+    background: #d1d5db;
+    border-radius: 50%;
+  }
+  .screen {
+    display: grid;
+    place-items: center;
+    height: 210px;
+    background: rgb(17 24 39 / 40%);
+  }
+  .mini {
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+    width: 230px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 18%);
+  }
+  small {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  strong {
+    font-size: 22px;
+  }
+  .field,
+  .go {
+    width: 100%;
+    height: 30px;
+    border-radius: 6px;
+  }
+  .field {
+    border: 1px solid var(--line);
+  }
+  .go {
+    background: var(--primary);
+  }
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+
+  h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+.starters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.starter {
+  // Not hidden: a card's menu may reach past it.
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+
+  .thumb {
+    height: 150px;
+    margin: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 9px 9px 0 0;
+  }
+  h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  span {
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  a.button {
+    min-height: 34px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+}
+.starter-body {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+
+  > div:first-child {
+    min-width: 0;
+  }
+  > :last-child {
+    flex: none;
+  }
+}
+// The way back above a page's title.
+.page-head a.back-link {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 0;
+  padding: 0;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+.section-head h2 .count {
+  padding: 1px 8px;
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  vertical-align: 2px;
+  background: #e9eaee;
+  border-radius: 999px;
+}
+.home .starters + .section-head {
+  margin-top: 8px;
+}
+.home .card.empty {
+  padding: 32px 16px;
+  margin-bottom: 32px;
+}
+p.tip {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 16px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+// The forms
+.home .kpis {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 24px;
+}
+.kpi {
+  padding: 16px 18px;
+
+  > span {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  strong {
+    margin: 4px 0 2px;
+    font-size: 24px;
+    font-weight: 600;
+  }
+  .of {
+    margin-left: 6px;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  small {
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  small.up {
+    color: #067647;
+  }
+  small.down {
+    color: var(--danger);
+  }
+}
+.forms-card {
+  padding: 0;
+}
+.status-tabs {
+  display: flex;
+  gap: 28px;
+  padding: 0 24px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+.home button.status-tab {
+  display: inline-flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  min-height: 0;
+  padding: 16px 0 14px;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+
+  .count {
+    padding: 1px 8px;
+    font-size: 12px;
+    background: #f3f4f6;
+    border-radius: 999px;
+  }
+  &[aria-selected='true'] {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+
+    .count {
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+    }
+  }
+  &:hover:not([aria-selected='true']) {
+    color: var(--ink);
+  }
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+
+  .sort {
+    margin-left: auto;
+  }
+}
+.home .tools select,
+.pager select {
+  width: auto;
+  padding: 0 12px;
+}
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(440px, 100%);
+
+  sp-icon {
+    position: absolute;
+    left: 12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  input[type='search'] {
+    width: 100%;
+    padding-left: 36px;
+  }
+}
+.home {
+  th,
+  td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  th {
+    padding-block: 12px;
+    color: #4b5563;
+    font-size: 12.5px;
+    font-weight: 500;
+    background: #f9fafb;
+  }
+  td {
+    height: 68px;
+  }
+  :is(th, td).num {
+    text-align: right;
+  }
+  :is(th, td).pick {
+    width: 1%;
+    padding-right: 0;
+  }
+  .sorted {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+  }
+  th[aria-sort] .sorted {
+    color: var(--ink);
+  }
+  .pill {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 2px 10px;
+    color: #4b5563;
+    background: #f3f4f6;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+
+    &::before {
+      width: 6px;
+      height: 6px;
+      content: '';
+      background: currentColor;
+      border-radius: 50%;
+    }
+    &.live {
+      color: #067647;
+      background: #ecfdf3;
+      border-color: #abefc6;
+    }
+    &.scheduled {
+      color: #93370d;
+      background: #fffaeb;
+      border-color: #fedf89;
+    }
+    &.ended {
+      color: #8a3b12;
+      background: #fdf0e3;
+      border-color: #f9dbaf;
+    }
+  }
+  .under {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  .faint {
+    color: var(--faint);
+  }
+  .code {
+    font: 500 13px ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+}
+.form-cell {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+
+  span {
+    display: block;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+}
+a.form-title {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+}
+// The form's color on a small popup.
+.form-thumb {
+  display: grid !important;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #f3f4f6;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+
+  i {
+    width: 26px;
+    height: 20px;
+    border: 1px solid rgb(0 0 0 / 12%);
+    border-radius: 3px;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 15%);
+  }
+}
+.row-buttons {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+
+  a.button,
+  .icon-button {
+    min-height: 34px;
+    height: 34px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  // An icon alone in a square button, the link (details) as well as the button (more): centred both ways.
+  :is(a, button).icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    padding: 0;
+    color: #374151;
+  }
+}
+.row-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 10;
+  display: grid;
+  min-width: 160px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgb(16 24 40 / 14%);
+
+  &.up {
+    top: auto;
+    bottom: calc(100% + 4px);
+  }
+  button {
+    min-height: 34px;
+    padding: 6px 10px;
+    text-align: left;
+    background: none;
+    border: 0;
+
+    &:hover:not(:disabled) {
+      background: #f3f4f6;
+    }
+  }
+}
+// A row's menu is not cut off by the table where the table fits the page.
+@media (min-width: 1100px) {
+  .forms-card .table-wrap {
+    overflow: visible;
+  }
+}
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 16px;
+  color: var(--muted);
+  font-size: 13.5px;
+
+  b {
+    color: var(--ink);
+    font-weight: 500;
+  }
+}
+.pager label.per-page {
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  font-weight: 400;
+
+  select {
+    height: 34px;
+    min-height: 34px;
+    color: var(--ink);
+  }
+}
+.pages {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.pager button.page {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 0;
+  height: 34px;
+  padding: 0 8px;
+
+  &[aria-current='page'] {
+    color: #fff;
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+}
+.gap {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+}
+
+@media (max-width: 1000px) {
+  .welcome {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .starters,
+  .home .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .app-head {
+    padding: 0 16px;
+  }
+  .brand span {
+    display: none;
+  }
+  .starters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home .kpis {
+    gap: 12px;
+  }
+  .home .page-head {
+    align-items: flex-start;
+  }
+  .tools .sort {
+    margin-left: 0;
+  }
+  .pages {
+    margin-left: 0;
+  }
+}
+
+// ---- a color with its transparency (sp-color-input): a swatch, its hex code, and the picker it opens ----
+.color-input {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+
+  > .hex {
+    width: 116px;
+    font-variant-numeric: tabular-nums;
+    text-transform: uppercase;
+  }
+}
+.color-chip,
+.pop-now {
+  position: relative;
+  display: block;
+  flex: none;
+  padding: 0;
+  overflow: hidden;
+  background: $checker;
+  border: 1px solid var(--field);
+  border-radius: 6px;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: var(--chip);
+    pointer-events: none;
+  }
+}
+.color-chip {
+  width: 40px;
+  height: 38px;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+.color-input.compact .color-chip {
+  width: 100%;
+  height: 32px;
+}
+// Placed by the component against the window (the settings column is narrower than the picker).
+.color-pop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  visibility: hidden;
+  display: grid;
+  gap: 10px;
+  width: 232px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 18%);
+
+  &.placed {
+    visibility: visible;
+  }
+  > .hex {
+    width: 100%;
+    text-transform: uppercase;
+  }
+}
+// White to the hue from left to right, black over it from the bottom.
+.sv-area {
+  position: relative;
+  height: 140px;
+  cursor: crosshair;
+  touch-action: none;
+  background:
+    linear-gradient(to top, #000, transparent),
+    linear-gradient(to right, #fff, hsl(calc(var(--hue) * 1deg) 100% 50%));
+  border-radius: 6px;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+.sv-thumb {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 40%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.pop-sliders {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.pop-now {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+.pop-ranges {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+}
+// The hue and transparency sliders: a colored track and a round white handle.
+.color-pop input[type='range'] {
+  width: 100%;
+  height: 8px;
+  min-height: 0; // the settings' inputs are 38px tall
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: var(--track);
+  border: 0;
+  border-radius: 4px;
+
+  // The tracks are thin; the handle is a little taller so it is easy to catch.
+  &::-webkit-slider-thumb {
+    width: 12px;
+    height: 12px;
+    appearance: none;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 35%), 0 1px 3px rgb(0 0 0 / 30%);
+  }
+  &::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 35%), 0 1px 3px rgb(0 0 0 / 30%);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  &.hue {
+    --track: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  }
+  &.alpha {
+    --track: linear-gradient(to right, transparent, var(--solid)), #{$checker};
+  }
+}
+
+// ---- skeleton loaders (sp-skeleton): grey shapes in the page's own layout while it loads ----
+sp-skeleton {
+  display: block;
+}
+.sk {
+  display: block;
+  flex: none;
+  height: 12px;
+  margin: 6px 0;
+  background: linear-gradient(90deg, #e9edf2 25%, #f4f6f9 40%, #e9edf2 60%) 100% 0 / 400% 100%;
+  border-radius: 6px;
+  animation: sk-shimmer 1.4s ease-in-out infinite;
+
+  &.center {
+    margin-inline: auto;
+  }
+  &.push {
+    margin-left: auto;
+  }
+}
+@keyframes sk-shimmer {
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk {
+    animation: none;
+  }
+}
+.sk-title {
+  width: 140px;
+  height: 24px;
+  margin-bottom: 10px;
+}
+.sk-num {
+  width: 55%;
+  height: 26px;
+  margin: 10px 0;
+}
+.sk-btn {
+  width: 110px;
+  height: 38px;
+  margin: 0;
+  border-radius: 8px;
+
+  &.small {
+    width: 56px;
+    height: 32px;
+  }
+  &.full {
+    width: 100%;
+    margin-top: 14px;
+  }
+}
+.sk-input {
+  width: 100%;
+  height: 38px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+.sk-check {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+.sk-thumb {
+  width: 44px;
+  height: 34px;
+}
+.sk-pill {
+  width: 52px;
+  height: 22px;
+  border-radius: 999px;
+}
+.sk-card-thumb {
+  height: 150px;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 9px 9px 0 0;
+}
+.sk-list-row {
+  height: 18px;
+  margin: 14px 0;
+}
+.w-50 {
+  width: 50%;
+}
+.w-60 {
+  width: 60%;
+}
+.w-70 {
+  width: 70%;
+}
+.w-80 {
+  width: 80%;
+}
+@each $px in 40, 60, 80, 90, 120, 140, 160, 200, 260 {
+  .w-#{$px}px {
+    width: #{$px}px;
+  }
+}
+.sk-stack {
+  display: flex;
+  flex-direction: column;
+}
+.sk-tabs {
+  display: flex;
+  gap: 28px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.sk-tools {
+  display: flex;
+  gap: 12px;
+  padding: 6px 24px;
+
+  .sk-input:first-child {
+    max-width: 280px;
+  }
+}
+.sk-row {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 12px 24px;
+  border-top: 1px solid var(--line);
+
+  &.bare {
+    padding-inline: 0;
+  }
+}
+.sk-canvas {
+  padding: 24px;
+  background: #e7ebf1;
+  border-radius: 12px;
+}
+.sk-popup {
+  max-width: 380px;
+  margin: 18px auto 8px;
+  padding: 28px 24px;
+  background: #fff;
+  border-radius: 12px;
+}
+// A phone: the table's middle columns would not fit.
+@media (max-width: 640px) {
+  .sk-row .sk-pill,
+  .sk-row .wide {
+    display: none;
+  }
+}
+
+// A font setting: the choice, a sample in the font, and why it can't draw some characters.
+.font-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .font-sample {
+    margin: 0;
+    font-size: 18px;
+  }
+  .warn-text {
+    color: #92400e;
+  }
+}
+.font-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 18px;
+  }
+  button {
+    font-size: 14px;
+  }
+}
+
+// A coupon code: typed, or chosen from the store's discounts, with what the store says about it.
+.coupon-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .coupon-row {
+    display: flex;
+    gap: 8px;
+  }
+  .coupon-row input {
+    flex: 1;
+    min-width: 0;
+  }
+  .warn-text {
+    color: #92400e;
+  }
+}
+.slice-list .warn-text,
+.discount-warnings .warn-text {
+  display: block;
+  color: #92400e;
+}
+.slice-list li:has(.warn-text) {
+  flex-wrap: wrap;
+}
+.slice-list .warn-text {
+  flex-basis: 100%;
+}
+.discount-warnings {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+dialog.wheel-config .coupon-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+dialog.discount-picker {
+  input[type='search'] {
+    width: 100%;
+    margin: 4px 0 12px;
+  }
+  .discount-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 50vh;
+    overflow: auto;
+  }
+  .discount-row {
+    display: grid;
+    grid-template-columns: minmax(90px, auto) 1fr auto auto;
+    align-items: center;
+    gap: 4px 12px;
+    width: 100%;
+    padding: 10px 8px;
+    border: 0;
+    border-bottom: 1px solid #e5e7eb;
+    border-radius: 0;
+    background: none;
+    text-align: left;
+  }
+  .discount-row:hover:not(:disabled) {
+    background: var(--primary-soft);
+  }
+  .discount-row:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .discount-code {
+    font-family: ui-monospace, monospace;
+    font-weight: 600;
+  }
+  .discount-dates {
+    grid-column: 2 / -1;
+  }
+  .status-chip {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    background: #e5e7eb;
+    color: #374151;
+  }
+  .status-chip.active {
+    background: #dcfce7;
+    color: #166534;
+  }
+  .status-chip.scheduled {
+    background: #dbeafe;
+    color: #1e40af;
+  }
+  .status-chip.off {
+    background: #fef3c7;
+    color: #92400e;
+  }
+}

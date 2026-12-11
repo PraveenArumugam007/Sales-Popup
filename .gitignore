@@ -1,0 +1,15 @@
+node_modules
+dist
+.wrangler
+.angular
+*.log
+.dev.vars
+# Filled-in secrets files for `wrangler secret bulk` (the *.example.json templates hold placeholders only)
+secrets.*.json
+!secrets.*.example.json
+_sdk
+.claude
+.github
+docs
+vendor
+temp

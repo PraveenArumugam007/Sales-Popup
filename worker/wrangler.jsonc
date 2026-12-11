@@ -1,0 +1,76 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // `wrangler dev` uses this top-level block with a local D1. The secret ZB_PLUGIN_SECRET comes from
+  // .dev.vars locally and from `wrangler secret put ZB_PLUGIN_SECRET --env <env>` when deployed.
+  "name": "zb-sales-popup-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-09-01",
+  "dev": { "port": 8787 },
+  "compatibility_flags": ["nodejs_compat"],
+  "triggers": { "crons": ["23 * * * *"] },
+  // Images go to R2. Presigned uploads also need R2_ACCOUNT_ID, R2_BUCKET_NAME and the secrets R2_ACCESS_KEY_ID and
+  // R2_SECRET_ACCESS_KEY; without them (local) images are uploaded through the Worker. STORAGE_DRIVER "s3" uses S3.
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
+  "vars": {
+    "ENVIRONMENT": "development",
+    "API_VERSION": "v1",
+    "CORS_ALLOWED_ORIGINS": "http://localhost:4610,http://localhost:4611,http://localhost:4200,http://localhost:4300,https://9pm5zm7h-4611.inc1.devtunnels.ms/",
+    "LOG_LEVEL": "info",
+    "STORAGE_DRIVER": "r2"
+  },
+  "r2_buckets": [{ "binding": "SALES_POPUP_ASSETS", "bucket_name": "sales-popup-assets-local" }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "zb-sales-popup-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // `zenbasket dev` runs the top-level block on port 8787 (plugin.json config.apiBaseUrl) and serves the elements from
+  // localhost:4610. `zenbasket deploy` deploys the top-level block too: before it, fill in the production values
+  // (ZB_PLUGIN_ID, CORS origin, the id from `wrangler d1 create zb-sales-popup-db`) or deploy an env with wrangler.
+  "env": {
+    "dev": {
+      "vars": { "ENVIRONMENT": "development", "API_VERSION": "v1", "ZB_PLUGIN_ID": "", "CORS_ALLOWED_ORIGINS": "", "LOG_LEVEL": "info", "STORAGE_DRIVER": "r2", "R2_ACCOUNT_ID": "", "R2_BUCKET_NAME": "sales-popup-assets-dev" },
+      "r2_buckets": [{ "binding": "SALES_POPUP_ASSETS", "bucket_name": "sales-popup-assets-dev" }],
+      "d1_databases": [
+        { "binding": "DB", "database_name": "zb-sales-popup-db-dev", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations-dev" }
+      ]
+    },
+    "staging": {
+      "vars": { "ENVIRONMENT": "staging", "API_VERSION": "v1", "ZB_PLUGIN_ID": "", "CORS_ALLOWED_ORIGINS": "", "LOG_LEVEL": "info", "STORAGE_DRIVER": "r2", "R2_ACCOUNT_ID": "", "R2_BUCKET_NAME": "sales-popup-assets-staging" },
+      "r2_buckets": [{ "binding": "SALES_POPUP_ASSETS", "bucket_name": "sales-popup-assets-staging" }],
+      "d1_databases": [
+        { "binding": "DB", "database_name": "zb-sales-popup-db-staging", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+      ]
+    },
+    "production": {
+      "vars": { "ENVIRONMENT": "production", "API_VERSION": "v1", "ZB_PLUGIN_ID": "", "CORS_ALLOWED_ORIGINS": "", "LOG_LEVEL": "info", "STORAGE_DRIVER": "r2", "R2_ACCOUNT_ID": "", "R2_BUCKET_NAME": "sales-popup-assets-production" },
+      "r2_buckets": [{ "binding": "SALES_POPUP_ASSETS", "bucket_name": "sales-popup-assets-production" }],
+      "d1_databases": [
+        { "binding": "DB", "database_name": "zb-sales-popup-db-prod", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+      ]
+    },
+    // Your own Cloudflare account, with images and fonts in Supabase Storage (S3 API) instead of R2: see
+    // docs/deploy-cloudflare-supabase.md. Fill in ZB_PLUGIN_ID, CORS_ALLOWED_ORIGINS (admin origins, comma separated),
+    // S3_REGION and S3_ENDPOINT from Supabase → Storage → S3, and database_id from `wrangler d1 create`. Secrets
+    // (ZB_PLUGIN_SECRET, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY) go in with `wrangler secret`, never here.
+    "selfhost": {
+      "vars": {
+        "ENVIRONMENT": "production",
+        "API_VERSION": "v1",
+        "ZB_PLUGIN_ID": "161",
+        "CORS_ALLOWED_ORIGINS": "http://localhost:4610,http://localhost:4611,http://localhost:4200,http://localhost:4300,https://9pm5zm7h-4611.inc1.devtunnels.ms/",
+        "LOG_LEVEL": "info",
+        "STORAGE_DRIVER": "s3",
+        "S3_BUCKET": "sales_popup",
+        "S3_REGION": "ap-northeast-1",
+        "S3_ENDPOINT": "https://cevaadrnxrbqnogcgqux.storage.supabase.co/storage/v1/s3"
+      },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "zb-sales-popup-db-prod", "database_id": "9573e489-559b-40aa-a730-e9abc3032990", "migrations_dir": "migrations" }
+      ]
+    }
+  }
+}

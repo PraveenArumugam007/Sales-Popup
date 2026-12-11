@@ -1,0 +1,56 @@
+{
+  "name": "zb-sales-popup",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/styles.mjs && zenbasket build",
+    "build:element": "npm run build && node scripts/finalize-element.mjs",
+    "serve:element": "node scripts/serve-static.mjs dist 4610 --cors",
+    "dev:worker": "cd worker && wrangler dev --local",
+    "check": "zenbasket check && node scripts/styles.mjs --check",
+    "typecheck": "tsc -p surfaces/storeadmin/tsconfig.json --noEmit && tsc -p surfaces/storefront/tsconfig.json --noEmit && tsc -p worker/tsconfig.json --noEmit",
+    "migrate": "zenbasket migrate",
+    "migrate:dev": "cd worker && wrangler d1 migrations apply DB --local --env dev",
+    "migrations:final": "node worker/scripts/final-migration.mjs",
+    "deploy": "zenbasket deploy",
+    "test": "vitest run",
+    "test:worker": "vitest run --project worker",
+    "dev:host": "node scripts/dev-host.mjs",
+    "dev:cli": "node scripts/styles.mjs && zenbasket dev",
+    "styles": "node scripts/styles.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/elements": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@zenbasket/element-kit": "file:vendor/zenbasket-element-kit-0.1.0.tgz",
+    "@zenbasket/zb-sdk": "file:vendor/zenbasket-zb-sdk-0.2.1.tgz",
+    "aws4fetch": "^1.0.20",
+    "hono": "^4.13.13",
+    "lit": "^3.3.3",
+    "rxjs": "^7.8.0",
+    "tslib": "^2.8.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "@types/node": "^26.6.5",
+    "@zenbasket/zb-plugin": "file:vendor/zenbasket-zb-plugin-0.1.1.tgz",
+    "jsdom": "^30.0.0",
+    "miniflare": "^4.20260730.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.0",
+    "wrangler": "^4.169.1"
+  },
+  "overrides": {
+    "@zenbasket/zb-sdk": "$@zenbasket/zb-sdk"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "zb-sales-popup",
+  "name": "Sales Popup",
+  "version": "1.0.0",
+  "code": "salespopup",
+  "prefix": "zb-sales-popup",
+  "ui": "angular",
+  "sdk": {
+    "minVersion": 1
+  },
+  "devPort": 4700,
+  "surfaces": {
+    "storefront": {
+      "elements": [
+        {
+          "name": "storefront-widget",
+          "tag": "zb-sales-popup-storefront-widget",
+          "placement": "page-header"
+        }
+      ],
+      "config": {
+        "apiBaseUrl": "https://zb-sales-popup-api-selfhost.praveenmahi490.workers.dev"
+      },
+      "budgetKb": 40
+    },
+    "storeadmin": {
+      "elements": [
+        {
+          "name": "admin-panel",
+          "tag": "zb-sales-popup-admin-panel",
+          "placement": "settings-page"
+        }
+      ],
+      "config": {
+        "apiBaseUrl": "https://zb-sales-popup-api-selfhost.praveenmahi490.workers.dev"
+      }
+    }
+  },
+  "worker": {
+    "dir": "worker",
+    "d1": "DB"
+  }
+}

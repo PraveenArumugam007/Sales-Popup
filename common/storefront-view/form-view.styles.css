@@ -1,0 +1,926 @@
+/* The popup's own styles (inside its shadow root). scripts/styles.mjs writes form-view.styles.ts from this file. */
+:host {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  text-align: start;
+  font-family: inherit;
+}
+:host([hidden]) {
+  display: none;
+}
+.card {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  overflow: hidden;
+  color: var(--ink);
+}
+.card.top,
+.card.bottom {
+  flex-direction: column;
+}
+.card.right {
+  flex-direction: row-reverse;
+}
+.art {
+  flex: 0 0 var(--image-width);
+  min-height: 160px;
+  background-size: cover;
+  background-position: center;
+}
+.banner {
+  width: 100%;
+  height: var(--image-height);
+  object-fit: cover;
+  flex: none;
+}
+.body {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  /* The page's padding (--pad-*); rounder corners push the content further in, so it is not cut off (at most 15% of the width). */
+  --pt: max(var(--pad-t, 32px), min(0.3 * max(var(--tl, 0px), var(--tr, 0px)), 15cqw));
+  --pr: max(var(--pad-r, 24px), min(0.3 * max(var(--tr, 0px), var(--br, 0px)), 15cqw));
+  --pb: max(var(--pad-b, 24px), min(0.3 * max(var(--bl, 0px), var(--br, 0px)), 15cqw));
+  --pl: max(var(--pad-l, 24px), min(0.3 * max(var(--tl, 0px), var(--bl, 0px)), 15cqw));
+  padding: var(--pt) var(--pr) var(--pb) var(--pl);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.body > [role='alert']:empty {
+  display: none;
+}
+/* Two columns inside a step. A filled first column reaches the popup's edge. */
+.cols {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+.cols.top {
+  align-items: flex-start;
+}
+.col {
+  box-sizing: border-box;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-self: stretch;
+  justify-content: center;
+}
+.cols.top > .col {
+  justify-content: flex-start;
+}
+.col.first {
+  flex: 0 0 calc(var(--split) - 12px);
+}
+.col.second {
+  flex: 1;
+}
+.cols.filled > .first {
+  margin-left: calc(-1 * var(--pl));
+  padding: 16px 0 16px var(--pl);
+  padding-right: 16px;
+  flex-basis: calc(var(--split) - 12px + var(--pl));
+}
+.cols.filled.bleed-top > .first {
+  margin-top: calc(-1 * var(--pt));
+  padding-top: var(--pt);
+}
+.cols.filled.bleed-bottom > .first {
+  margin-bottom: calc(-1 * var(--pb));
+  padding-bottom: var(--pb);
+}
+/* A Two columns component: its own gap and split; on a phone they always stack (below). */
+.cols.element {
+  gap: var(--gap);
+}
+.cols.element > .col.first {
+  flex: 0 0 calc(var(--split) - var(--gap) / 2);
+}
+.col-empty {
+  margin: 0;
+  padding: 16px 8px;
+  color: #6b7280;
+  font-size: 13px;
+  text-align: center;
+  border: 1px dashed #9ca3af;
+  border-radius: 6px;
+}
+.col.drop-into {
+  outline: 2px dashed #2563eb;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.icon-row {
+  display: flex;
+}
+.icon-shape {
+  display: inline-flex;
+  border-radius: 50%;
+}
+.icon-shape svg {
+  display: block;
+}
+hr.divider {
+  margin: 0;
+  border: 0;
+  width: 100%;
+}
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.progress .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--track);
+}
+.progress .dot.on {
+  background: var(--fill);
+}
+.progress .bar {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--track);
+  overflow: hidden;
+}
+.progress .bar i {
+  display: block;
+  height: 100%;
+  background: var(--fill);
+}
+.choice {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* Options in a row (wrapping), or in two columns. */
+.choice.horizontal {
+  flex-flow: row wrap;
+}
+.choice.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.choice.grid legend {
+  grid-column: 1 / -1;
+}
+.choice legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+.option {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  color: #111827;
+  background: #fff;
+  border: 1px solid #6b7280;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.option input {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  color: #111827;
+  background: #fff;
+  border: 1px solid #6b7280;
+  border-radius: 6px;
+}
+.tel {
+  display: flex;
+  gap: 8px;
+}
+.tel > input {
+  flex: 1;
+  min-width: 0;
+}
+/* The list is see-through over "+91", so the select still opens and is read out with the country's name. */
+.cc {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 24px 0 12px;
+  color: #111827;
+  background: #fff;
+  border: 1px solid #6b7280;
+  border-radius: 6px;
+}
+.cc::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-70%) rotate(45deg);
+}
+.cc select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-height: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.cc:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.dmy {
+  display: flex;
+  gap: 8px;
+}
+.dmy > * {
+  flex: 1;
+  min-width: 0;
+}
+fieldset.field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+fieldset.field legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+.reward {
+  font-weight: 700;
+}
+.placeholder {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 120px;
+  padding: 12px;
+  color: #4b5563;
+  background: repeating-linear-gradient(45deg, #f3f4f6 0 10px, #e5e7eb 10px 20px);
+  border-radius: 6px;
+  font-size: 13px;
+  text-align: center;
+}
+.art.placeholder {
+  border-radius: 0;
+  min-height: 200px;
+}
+.frame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid;
+  pointer-events: none;
+  z-index: 1;
+}
+/* Back to the step before: the top left corner, as the close button is in the top right. */
+.back {
+  position: absolute;
+  top: max(6px, 0.3 * var(--tl, 0px) - 6px);
+  left: max(6px, 0.3 * var(--tl, 0px) - 6px);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.wheel-area {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+}
+.wheel-label {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+.wheel {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 320px;
+}
+.wheel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.wheel .spin {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transition: transform var(--spin-ms, 4600ms) cubic-bezier(0.12, 0.7, 0.18, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wheel .spin {
+    transition: none;
+  }
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.image-link {
+  display: block;
+  line-height: 0;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.step[hidden] {
+  display: none;
+}
+/* Blocks that fit in 100% together sit side by side. */
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.row > .block {
+  flex: 0 0 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+img {
+  max-width: 100%;
+  display: block;
+  margin: 0 auto;
+}
+label {
+  display: block;
+  font-size: 14px;
+}
+/* Only the label's own line: the words inside it (formatting, or the box being edited) stay inline, so the
+   required mark follows them. */
+.field > span,
+.field > label > span {
+  display: block;
+  margin-bottom: 4px;
+}
+input:not([type='checkbox'], [type='radio']) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  color: #111827;
+  background: #fff;
+  border: 1px solid #6b7280;
+  border-radius: 6px;
+}
+.consent {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+}
+.consent input {
+  margin: 2px 0 0;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nothanks {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.nothanks.filled {
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.button[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.coupon {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed currentColor;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+.coupon code {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.coupon button {
+  min-height: 32px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.countdown {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: flex-start;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+/* Boxes share the width, so four of them and their separators fit a phone. */
+.countdown.boxed {
+  gap: 6px;
+}
+.countdown.boxed > div {
+  flex: 0 1 64px;
+  min-width: 0;
+  padding: 8px 4px;
+  border-radius: 8px;
+  background: var(--box);
+}
+.countdown .sep {
+  flex: none;
+  line-height: 1.2;
+  font-weight: 700;
+}
+.countdown b {
+  display: block;
+  font-size: var(--number, 24px);
+}
+.countdown span {
+  font-size: var(--label, 12px);
+}
+.error {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+/* Inside the top right corner, moved in as far as its curve needs. */
+.close {
+  position: absolute;
+  top: max(6px, 0.3 * var(--tr, 0px) - 6px);
+  right: max(6px, 0.3 * var(--tr, 0px) - 6px);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+/* A very round corner: at the corner of the popup's box, outside the curve, with no background. White
+   with a dark shadow, so it shows on the dimmed backdrop and on a light page behind a corner popup. */
+.close.outside {
+  top: 4px;
+  right: 4px;
+  color: #fff;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 70%);
+}
+/* A corner popup has the store page behind it, usually light: dark, with a light glow for dark pages. */
+.close.outside.on-page {
+  color: #111827;
+  text-shadow:
+    0 0 3px #fff,
+    0 0 6px #fff;
+}
+.selected {
+  position: relative;
+  outline: 2px dashed #2563eb;
+  outline-offset: 4px;
+}
+/* Editor only: drag to resize the selected block. The settings do the same with a keyboard. */
+.handle {
+  position: absolute;
+  z-index: 3;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border: 2px solid #2563eb;
+  border-radius: 3px;
+  touch-action: none;
+}
+.handle.x {
+  top: calc(50% - 6px);
+  cursor: ew-resize;
+}
+.handle.y {
+  left: calc(50% - 6px);
+  bottom: -10px;
+  cursor: ns-resize;
+}
+.handle.end {
+  right: -10px;
+}
+.handle.start {
+  left: -10px;
+}
+.handle.xy {
+  bottom: -10px;
+  cursor: nwse-resize;
+}
+.handle.xy.start {
+  cursor: nesw-resize;
+}
+:host([editable]) .block {
+  position: relative;
+  cursor: pointer;
+}
+/* Where a dragged component would go. */
+.drop-before::before,
+.drop-after::after,
+.drop-empty::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #2563eb;
+  border-radius: 2px;
+}
+.drop-before::before {
+  top: -8px;
+}
+.drop-after::after {
+  bottom: -8px;
+}
+.body.drop-empty {
+  position: relative;
+  min-height: 80px;
+}
+.drop-empty::after {
+  top: 50%;
+}
+.tools {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+.rich-edit {
+  outline: none;
+  cursor: text;
+  white-space: pre-wrap;
+}
+.rich-edit.block-text {
+  display: block;
+  min-height: 1.2em;
+}
+/* The format bar, above the text being edited. */
+.format {
+  pointer-events: auto;
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  width: max-content;
+  max-width: 340px;
+  padding: 4px;
+  color: #111827;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+  transform: translateX(-50%);
+  font: 14px/1 system-ui, sans-serif;
+}
+.fmt {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+.fmt:hover,
+.fmt[aria-expanded='true'] {
+  background: #eff6ff;
+}
+.fmt.bold {
+  font-weight: 700;
+}
+.fmt.italic {
+  font-style: italic;
+}
+.fmt.underline {
+  text-decoration: underline;
+}
+.fmt.strikeThrough {
+  text-decoration: line-through;
+}
+/* The link and emoji boxes open below the text, so the bar above it does not grow out of view. */
+.format-pop {
+  pointer-events: auto;
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 300px;
+  padding: 6px;
+  color: #111827;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+  transform: translateX(-50%);
+  font: 14px/1.3 system-ui, sans-serif;
+}
+.emoji-box {
+  width: 264px;
+}
+.link-box input {
+  flex: 1;
+  min-width: 0;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid #6b7280;
+  border-radius: 4px;
+  font: inherit;
+}
+.link-box input[aria-invalid='true'] {
+  border-color: #b91c1c;
+}
+.link-box button {
+  min-height: 30px;
+  padding: 0 10px;
+  color: #fff;
+  background: #1d4ed8;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+.link-error {
+  width: 100%;
+  color: #b91c1c;
+  font-size: 12px;
+}
+.tools .side {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transform: translateY(-50%);
+}
+.tools .start {
+  right: calc(100% + 10px);
+}
+.tools .end {
+  left: calc(100% + 10px);
+}
+.tool {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: #1d4ed8;
+  background: #fff;
+  border: 1px solid #93c5fd;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 20%);
+  cursor: pointer;
+}
+.tool:hover:not([disabled]) {
+  background: #eff6ff;
+}
+.tool[disabled] {
+  color: #9ca3af;
+  border-color: #e5e7eb;
+  cursor: not-allowed;
+}
+.tool:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 1px;
+}
+:host([editable]) .block:hover:not(.selected) {
+  outline: 1px solid #93c5fd;
+  outline-offset: 4px;
+}
+/* Pointing at a component in a Two columns component outlines that component, not the columns too. */
+:host([editable]) .cols.element:hover:has(.block:hover):not(.selected) {
+  outline: none;
+}
+/* The winning confetti (CONFETTI in form-view.element.ts). Three layers per piece, so the motions add up:
+   the outer one drifts sideways and slows (air drag), the middle one shoots up then falls more and more slowly,
+   the piece itself flips and sways like paper, with a light band so it catches the light as it turns. */
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  container-type: size;
+}
+.confetti > i {
+  position: absolute;
+  bottom: -24px;
+  animation: confetti-x var(--t) cubic-bezier(0.12, 0.75, 0.3, 1) var(--d) both;
+}
+.confetti > i > i {
+  display: block;
+  animation: confetti-y var(--t) linear var(--d) both;
+}
+.confetti b {
+  display: block;
+  width: var(--w);
+  height: var(--h);
+  border-radius: var(--r);
+  background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%) var(--c);
+  animation: confetti-flip var(--f) linear var(--d) infinite;
+}
+@keyframes confetti-x {
+  to {
+    transform: translateX(var(--dx));
+  }
+}
+@keyframes confetti-y {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.15, 0.8, 0.35, 1);
+  }
+  24% {
+    transform: translateY(calc(-1 * var(--up)));
+    animation-timing-function: cubic-bezier(0.35, 0.05, 0.75, 0.75);
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(12cqh);
+    opacity: 0;
+  }
+}
+@keyframes confetti-flip {
+  0% {
+    transform: rotate(var(--rz)) rotate3d(var(--ax), 1, 0, 0deg) translateX(0);
+  }
+  50% {
+    transform: rotate(var(--rz)) rotate3d(var(--ax), 1, 0, 180deg) translateX(var(--sw));
+  }
+  100% {
+    transform: rotate(var(--rz)) rotate3d(var(--ax), 1, 0, 360deg) translateX(0);
+  }
+}
+@container (max-width: 400px) {
+  .card,
+  .card.right {
+    flex-direction: column;
+  }
+  .banner {
+    max-height: 35vh;
+  }
+  .art {
+    flex: 0 0 140px;
+    min-height: 140px;
+  }
+  /* Too narrow for side by side: the blocks of a shared row go under each other, full width. */
+  .row.shared {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .row.shared > .block {
+    flex: none !important;
+    width: 100%;
+  }
+  /* A phone: the columns of a Two columns component go under each other. */
+  .cols.element {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cols.element > .col.first {
+    flex-basis: auto;
+  }
+}
+/* Too narrow for the side-by-side Layout: one under the other; the filled one reaches the sides. */
+@container (max-width: 560px) {
+  .cols:not(.element) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cols:not(.element) > .col.first,
+  .cols.filled > .first {
+    flex-basis: auto;
+  }
+  .cols.filled > .first {
+    margin-right: calc(-1 * var(--pr));
+    padding-right: var(--pr);
+  }
+  .cols.filled.bleed-bottom > .first {
+    margin-bottom: 0;
+    padding-bottom: 16px;
+  }
+  .cols.hide-first > .first,
+  .cols.hide-second > .second {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+}
